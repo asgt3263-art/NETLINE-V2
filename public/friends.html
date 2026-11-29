@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XNETLINE Friends</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1b;color:white;font-family:Arial}
+header{padding:18px;background:#111d32;color:#2995ff;font-size:25px;font-weight:bold}
+main{max-width:600px;margin:auto;padding:16px}
+h2{font-size:20px}
+input{width:100%;padding:14px;background:#101d32;border:1px solid #294566;border-radius:12px;color:white;margin:10px 0}
+.card{display:flex;align-items:center;gap:12px;background:#111d30;padding:13px;border-radius:13px;margin:12px 0}
+.avatar{width:48px;height:48px;border-radius:50%;background:#176ed0;display:grid;place-items:center;font-size:22px}
+.info{flex:1;min-width:0}
+.info p{color:#9aabc0;font-size:13px;margin:5px 0}
+button{border:0;background:#1677ee;color:white;padding:10px 14px;border-radius:9px;font-weight:bold}
+.secondary{background:#293b55}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{flex:1}
+.counts{display:flex;justify-content:space-around;text-align:center;background:#111d30;padding:15px;border-radius:12px}
+.counts b{display:block;color:#2995ff;font-size:21px}
+</style>
+</head>
+<body>
+<header>XNETLINE</header>
+<main>
+<h2>👥 Friends & Follow</h2>
+<p style="color:#9aabc0">अपने दोस्तों को खोजें और जुड़ें।</p>
+
+<input id="search" placeholder="Username खोजें जैसे @xnet_king">
+
+<div class="counts">
+<div><b id="followers">0</b>Followers</div>
+<div><b id="following">0</b>Following</div>
+<div><b id="requests">1</b>Requests</div>
+</div>
+
+<div class="tabs">
+<button onclick="show('discover')">Discover</button>
+<button onclick="show('requests')">Requests</button>
+<button onclick="show('following')">Following</button>
+</div>
+
+<div id="content"></div>
+</main>
+
+<script>
+const people=[
+ {name:"XNET KING",user:"@xnet_king27"},
+ {name:"TECH WORLD",user:"@tech_world"},
+ {name:"STAR BOY",user:"@star_boy"},
+ {name:"GAMER X",user:"@gamer_x"}
+];
+let following=[];
+let requests=[{name:"COOL FRIEND",user:"@cool_friend"}];
+let followers=0;
+let page="discover";
+
+function render(){
+ const box=document.getElementById('content');
+ box.innerHTML="";
+ let list=page==="discover"?people:page==="requests"?requests:people.filter(p=>following.includes(p.user));
+ list.forEach(p=>{
+  let card=document.createElement('div');
+  card.className='card';
+  let avatar=document.createElement('div');
+  avatar.className='avatar';
+  avatar.textContent='👤';
+  let info=document.createElement('div');
+  info.className='info';
+  let name=document.createElement('b');
+  name.textContent=p.name;
+  let user=document.createElement('p');
+  user.textContent=p.user;
+  info.append(name,user);
+  card.append(avatar,info);
+  let btn=document.createElement('button');
+  if(page==="requests"){
+   btn.textContent="Accept";
+   btn.onclick=()=>{
+    requests=requests.filter(x=>x.user!==p.user);
+    followers++;
+    update();
+   };
+   let reject=document.createElement('button');
+   reject.textContent="Reject";
+   reject.className="secondary";
+   reject.onclick=()=>{
+    requests=requests.filter(x=>x.user!==p.user);
+    update();
+   };
+   card.append(btn,reject);
+  }else{
+   btn.textContent=following.includes(p.user)?"Following":"Follow";
+   btn.className=following.includes(p.user)?"secondary":"";
+   btn.onclick=()=>{
+    if(following.includes(p.user)){
+     following=following.filter(x=>x!==p.user);
+    }else{
+     following.push(p.user);
+    }
+    update();
+   };
+   card.append(btn);
+  }
+  box.append(card);
+ });
+ if(!list.length)box.textContent="अभी कोई यूज़र नहीं है।";
+}
+
+function show(p){page=p;render()}
+function update(){
+ document.getElementById('following').textContent=following.length;
+ document.getElementById('followers').textContent=followers;
+ document.getElementById('requests').textContent=requests.length;
+ render();
+}
+document.getElementById('search').addEventListener('input',e=>{
+ let q=e.target.value.toLowerCase();
+ page="discover";
+ let box=document.getElementById('content');
+ box.innerHTML="";
+ people.filter(p=>p.user.toLowerCase().includes(q)||p.name.toLowerCase().includes(q)).forEach(p=>{
+  let card=document.createElement('div');
+  card.className='card';
+  card.textContent=p.name+"  "+p.user;
+  box.append(card);
+ });
+ if(!box.children.length)box.textContent="कोई यूज़र नहीं मिला।";
+});
+update();
+</script>
+</body>
+  </html>
+  
