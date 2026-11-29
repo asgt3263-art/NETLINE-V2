@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XNETLINE Stories</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1b;color:white;font-family:Arial}
+header{padding:18px;background:#111d32;color:#2995ff;font-size:25px;font-weight:bold}
+main{max-width:600px;margin:auto;padding:16px}
+h2{font-size:21px}
+.stories{display:flex;gap:15px;overflow-x:auto;padding:15px 0}
+.story{text-align:center;min-width:75px}
+.circle{width:65px;height:65px;border-radius:50%;border:3px solid #2995ff;background:#152b4b;display:grid;place-items:center;font-size:27px;margin:auto}
+.story small{display:block;margin-top:7px;color:#bdcce0}
+.card{background:#111d32;padding:15px;border-radius:14px;margin:14px 0}
+button{background:#1677ee;color:white;border:0;padding:12px 16px;border-radius:10px;margin:5px}
+.secondary{background:#293b55}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;background:#081323;color:white;border:1px solid #294566;border-radius:9px}
+#preview{width:100%;max-height:300px;object-fit:contain;display:none;border-radius:12px}
+#message{color:#a9bad0;font-size:13px}
+</style>
+</head>
+<body>
+<header>XNETLINE</header>
+<main>
+<h2>⭕ Stories</h2>
+<p style="color:#9aabc0">अपने दोस्तों के पल देखें और शेयर करें।</p>
+
+<div class="stories">
+<div class="story"><div class="circle">＋</div><small>Your Story</small></div>
+<div class="story"><div class="circle">👤</div><small>Friend 1</small></div>
+<div class="story"><div class="circle">🌟</div><small>Friend 2</small></div>
+<div class="story"><div class="circle">🎮</div><small>Friend 3</small></div>
+</div>
+
+<div class="card">
+<h3>＋ Create Story</h3>
+<input type="file" id="file" accept="image/*,video/*">
+<img id="preview" alt="Story Preview">
+<textarea id="caption" placeholder="Story में कुछ लिखें..."></textarea>
+<select id="privacy">
+<option value="public">सभी Followers</option>
+<option value="close">Close Friends</option>
+<option value="private">केवल मैं (Preview)</option>
+</select>
+<button onclick="publish()">Story तैयार करें</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>⭐ Story Highlights</h3>
+<p>अपनी पसंदीदा Stories को प्रोफाइल पर सहेजें।</p>
+<div class="stories">
+<div class="story"><div class="circle">❤️</div><small>Memories</small></div>
+<div class="story"><div class="circle">📸</div><small>Photos</small></div>
+<div class="story"><div class="circle">🎉</div><small>Events</small></div>
+</div>
+<button class="secondary" onclick="alert('Highlights की सेविंग Firebase जोड़ने के बाद होगी।')">Manage Highlights</button>
+</div>
+</main>
+
+<script>
+const file=document.getElementById('file');
+const preview=document.getElementById('preview');
+let previewURL='';
+file.addEventListener('change',()=>{
+if(previewURL)URL.revokeObjectURL(previewURL);
+const f=file.files[0];
+if(!f)return;
+previewURL=URL.createObjectURL(f);
+preview.style.display='block';
+if(f.type.startsWith('image/')){
+preview.src=previewURL;
+}else{
+const v=document.createElement('video');
+v.src=previewURL;
+v.onloadeddata=()=>{preview.src=previewURL};
+}
+});
+function publish(){
+const f=file.files[0];
+if(!f){
+document.getElementById('message').textContent='पहले फोटो या वीडियो चुनें।';
+return;
+}
+document.getElementById('message').textContent=
+'Story का Preview तैयार है। असली पोस्ट और 24 घंटे बाद हटाने की सुविधा Firebase से जुड़ेगी।';
+}
+</script>
+</body>
+  </html>
+  
