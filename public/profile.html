@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XNETLINE - Profile</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:white;font-family:Arial,sans-serif}
+header{padding:17px;background:#191f2d;border-bottom:1px solid #30394b}
+h2{margin:0;color:#48a4ff}
+.container{max-width:650px;margin:auto;padding:18px}
+.profile{text-align:center;padding:20px 10px}
+.avatar{width:105px;height:105px;border-radius:50%;background:#263f60;
+display:grid;place-items:center;font-size:48px;margin:0 auto 12px;
+border:3px solid #1685ed}
+.username{color:#9ba9bd;margin-top:6px}
+.bio{margin:14px auto;max-width:320px;line-height:1.5}
+.stats{display:flex;justify-content:space-around;padding:18px 5px;
+background:#1b2332;border-radius:12px;margin:16px 0}
+.stats strong{display:block;font-size:20px}
+.stats span{font-size:13px;color:#9ba9bd}
+button{background:#1685ed;color:white;border:0;padding:11px 17px;
+border-radius:9px;cursor:pointer}
+.edit{background:#263f60}
+.grid-title{margin:25px 0 12px;color:#48a4ff}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.post{aspect-ratio:1;background:#1b2d45;display:grid;place-items:center;
+font-size:35px;border-radius:5px}
+</style>
+</head>
+<body>
+<header><h2>👤 XNETLINE Profile</h2></header>
+<main class="container">
+ <section class="profile">
+  <div class="avatar">👤</div>
+  <h2 id="displayName">Your Name</h2>
+  <div class="username" id="username">@your_username</div>
+  <p class="bio" id="bio">Connect Beyond Limits 🌐<br>Welcome to my XNETLINE profile!</p>
+  <button class="edit" onclick="editProfile()">✏️ Edit Profile</button>
+ </section>
+
+ <section class="stats">
+  <div><strong>12</strong><span>Posts</span></div>
+  <div><strong>150</strong><span>Followers</span></div>
+  <div><strong>120</strong><span>Following</span></div>
+ </section>
+
+ <button onclick="alert('QR Profile सुविधा बाद में जोड़ी जाएगी।')">▦ QR Profile</button>
+
+ <h3 class="grid-title">📷 My Posts</h3>
+ <div class="posts">
+  <div class="post">📸</div>
+  <div class="post">🌄</div>
+  <div class="post">🎬</div>
+  <div class="post">🌸</div>
+  <div class="post">⭐</div>
+  <div class="post">🎨</div>
+ </div>
+</main>
+
+<script>
+function editProfile(){
+ const name=prompt("अपना Display Name लिखें:");
+ if(name && name.trim()){
+  document.getElementById("displayName").textContent=name.trim();
+ }
+ const username=prompt("अपना Username लिखें (बिना @):");
+ if(username && username.trim()){
+  document.getElementById("username").textContent="@"+username.trim().replace(/^@/,"");
+ }
+ const bio=prompt("अपना Bio लिखें:");
+ if(bio!==null){
+  document.getElementById("bio").textContent=bio;
+ }
+}
+</script>
+</body>
+                                                      </html>
+    
