@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>XNETLINE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2><span>X</span>NETLINE</h2>
+  <div>♡　✉</div>
+</header>
+
+<main>
+  <section id="home" class="screen active">
+    <div class="stories">
+      <div>＋<small>आपकी स्टोरी</small></div>
+      <div>🟣<small>aarav</small></div>
+      <div>🔵<small>simran</small></div>
+      <div>🟠<small>rohan</small></div>
+    </div>
+
+    <article class="post">
+      <h3>simran_07</h3>
+      <div class="carousel">
+        <img id="carouselImage"
+          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
+          alt="पोस्ट फोटो">
+        <button id="prevPhoto">‹</button>
+        <button id="nextPhoto">›</button>
+        <span id="photoCount">1/3</span>
+      </div>
+      <p>♡ लाइक　 ◯ कमेंट　 ➤ शेयर</p>
+      <p>प्रकृति के साथ एक खूबसूरत दिन ✨</p>
+    </article>
+  </section>
+
+  <section id="search" class="screen">
+    <h2>खोजें</h2>
+    <input placeholder="लोग और पोस्ट खोजें">
+  </section>
+
+  <section id="create" class="screen">
+    <h2>नई पोस्ट बनाएँ</h2>
+    <input type="file" accept="image/*,video/*" multiple>
+    <p>फोटो या वीडियो चुनें</p>
+  </section>
+
+  <section id="reels" class="screen">
+    <h2>Reels</h2>
+    <div class="reel">
+      <h2 id="reelTitle">XNETLINE Reels</h2>
+      <p id="reelCaption">अपनी दुनिया, अपनी कहानी ✨</p>
+      <button id="prevReel">↑ पिछला</button>
+      <span id="reelNumber">1 / 3</span>
+      <button id="nextReel">अगला ↓</button>
+    </div>
+    <p>वीडियो पूरा होने पर अगला वीडियो अपने आप चलेगा।</p>
+  </section>
+
+  <section id="profile" class="screen">
+    <h2>your_username</h2>
+    <p>XNETLINE Creator</p>
+    <p>0 पोस्ट　 0 Followers　 0 Following</p>
+    <h2>⭐ <span id="stars">50</span> Stars</h2>
+    <button id="boostBtn">Boost · 10 Stars</button>
+    <h3>✦ XNETLINE PLUS</h3>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-screen="home">⌂<small>Home</small></button>
+  <button data-screen="search">⌕<small>Search</small></button>
+  <button data-screen="create">＋<small>Create</small></button>
+  <button data-screen="reels">▣<small>Reels</small></button>
+  <button data-screen="profile">◎<small>Profile</small></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+  </html>
