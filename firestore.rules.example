@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // शुरुआती सुरक्षित डिफ़ॉल्ट: जब तक Authentication और डेटा नियम ठीक से न बनें,
+    // किसी भी यूजर को डेटा पढ़ने/लिखने की अनुमति नहीं।
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
