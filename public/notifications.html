@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XNETLINE - Notifications</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #10131b;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 18px;
+      background: #191f2d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #30394b;
+    }
+    h2 { margin: 0; color: #48a4ff; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 13px;
+      background: #1685ed;
+      color: white;
+      cursor: pointer;
+    }
+    .container { padding: 16px; max-width: 650px; margin: auto; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tabs button { flex: 1; background: #252e40; }
+    .tabs button.active { background: #1685ed; }
+    .notice {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: #1b2332;
+      border: 1px solid #2c374b;
+    }
+    .notice.unread { background: #202f46; }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #263f60;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .message { flex: 1; line-height: 1.5; }
+    .time { color: #9ba9bd; font-size: 12px; margin-top: 4px; }
+    .empty { text-align: center; color: #9ba9bd; padding: 35px 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>🔔 Notifications</h2>
+    <button onclick="markAllRead()">सब पढ़ें</button>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="active" onclick="showTab('all', this)">सभी</button>
+      <button onclick="showTab('unread', this)">न पढ़े</button>
+    </div>
+
+    <div id="notificationList"></div>
+  </main>
+
+  <script>
+    const notifications = [
+      { icon: "❤️", text: "<b>Rahul</b> ने आपकी पोस्ट पसंद की।", time: "2 मिनट पहले", unread: true },
+      { icon: "👤", text: "<b>Aman</b> ने आपको फॉलो किया।", time: "15 मिनट पहले", unread: true },
+      { icon: "💬", text: "<b>Rohit</b> ने आपकी पोस्ट पर कमेंट किया।", time: "1 घंटा पहले", unread: true },
+      { icon: "✉️", text: "आपको एक नया मैसेज मिला है।", time: "3 घंटे पहले", unread: false },
+      { icon: "🎬", text: "आपकी रील पर नया कमेंट आया है।", time: "कल", unread: false }
+    ];
+
+    let currentTab = "all";
+
+    function renderNotifications() {
+      const list = document.getElementById("notificationList");
+      const filtered = notifications.filter(n =>
+        currentTab === "all" || n.unread
+      );
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="empty">अभी कोई नई नोटिफिकेशन नहीं है।</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map((n) => {
+        const index = notifications.indexOf(n);
+        return `
+          <div class="notice ${n.unread ? 'unread' : ''}">
+            <div class="avatar">${n.icon}</div>
+            <div class="message">
+              ${n.text}
+              <div class="time">${n.time}</div>
+            </div>
+            ${n.unread ? `<button onclick="markRead(${index})">पढ़ें</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function showTab(tab, button) {
+      currentTab = tab;
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      renderNotifications();
+    }
+
+    function markRead(index) {
+      notifications[index].unread = false;
+      renderNotifications();
+    }
+
+    function markAllRead() {
+      notifications.forEach(n => n.unread = false);
+      renderNotifications();
+    }
+
+    renderNotifications();
+  </script>
+</body>
+  </html>
