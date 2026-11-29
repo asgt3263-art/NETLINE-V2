@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XNETLINE Camera</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:white;font-family:Arial,sans-serif}
+header{padding:17px;background:#191f2d;color:#48a4ff;font-size:21px;font-weight:bold}
+.container{max-width:600px;margin:auto;padding:15px}
+.preview{width:100%;height:420px;background:#202b3d;border-radius:15px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+video,img{width:100%;height:100%;object-fit:cover}
+video{transform:scaleX(-1)}
+#photoPreview{display:none}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:17px 0}
+button,.upload{background:#1685ed;color:white;border:0;border-radius:9px;padding:12px 15px;cursor:pointer}
+.capture{width:65px;height:65px;border-radius:50%;font-size:25px;background:#fff;color:#1685ed;border:5px solid #1685ed}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button{background:#263f60}
+input[type=file]{display:none}
+.status{text-align:center;color:#aab8cc;font-size:13px;margin:12px}
+</style>
+</head>
+<body>
+<header>📸 XNETLINE Camera</header>
+
+<main class="container">
+ <div class="preview">
+  <video id="camera" autoplay playsinline muted></video>
+  <img id="photoPreview" alt="आपकी फोटो">
+ </div>
+
+ <p class="status" id="status">कैमरा शुरू करने के लिए बटन दबाएँ।</p>
+
+ <div class="controls">
+  <button onclick="startCamera()">📷 कैमरा चालू</button>
+  <button onclick="switchCamera()">🔄 कैमरा बदलें</button>
+ </div>
+
+ <div class="filters">
+  <button onclick="setFilter('none')">Normal</button>
+  <button onclick="setFilter('grayscale(1)')">Black & White</button>
+  <button onclick="setFilter('sepia(1)')">Vintage</button>
+  <button onclick="setFilter('brightness(1.3)')">Bright</button>
+  <button onclick="setFilter('contrast(1.4)')">Contrast</button>
+ </div>
+
+ <div class="controls">
+  <button class="capture" onclick="takePhoto()">●</button>
+  <button onclick="startRecording()">🎥 रिकॉर्ड</button>
+  <button onclick="stopRecording()">⏹ रोकें</button>
+ </div>
+
+ <div class="controls">
+  <label class="upload" for="gallery">🖼️ गैलरी से चुनें</label>
+  <input id="gallery" type="file" accept="image/*,video/*">
+  <button onclick="downloadPhoto()">⬇️ फोटो सेव करें</button>
+ </div>
+
+ <canvas id="canvas" style="display:none"></canvas>
+</main>
+
+<script>
+const camera = document.getElementById("camera");
+const photoPreview = document.getElementById("photoPreview");
+const canvas = document.getElementById("canvas");
+const statusText = document.getElementById("status");
+
+let stream = null;
+let facing = "user";
+let filterValue = "none";
+let photoData = null;
+let recorder = null;
+let recordedChunks = [];
+
+async function startCamera(){
+ try{
+  stopCamera();
+  stream = await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:facing},
+   audio:true
+  });
+  camera.srcObject = stream;
+  camera.style.display = "block";
+  photoPreview.style.display = "none";
+  statusText.textContent = "कैमरा चालू है।";
+ }catch(error){
+  statusText.textContent = "कैमरा नहीं खुला। अनुमति दें और HTTPS पर खोलें।";
+ }
+}
+
+function stopCamera(){
+ if(stream){
+  stream.getTracks().forEach(track=>track.stop());
+  stream = null;
+ }
+}
+
+async function switchCamera(){
+ facing = facing === "user" ? "environment" : "user";
+ await startCamera();
+}
+
+function setFilter(value){
+ filterValue = value;
+ camera.style.filter = value;
+ photoPreview.style.filter = value;
+}
+
+function takePhoto(){
+ if(!stream){
+  statusText.textContent = "पहले कैमरा चालू करें।";
+  return;
+ }
+ canvas.width = camera.videoWidth;
+ canvas.height = camera.videoHeight;
+ const ctx = canvas.getContext("2d");
+ ctx.filter = filterValue;
+ if(facing === "user"){
+  ctx.translate(canvas.width,0);
+  ctx.scale(-1,1);
+ }
+ ctx.drawImage(camera,0,0);
+ photoData = canvas.toDataURL("image/png");
+ photoPreview.src = photoData;
+ photoPreview.style.display = "block";
+ camera.style.display = "none";
+ statusText.textContent = "फोटो तैयार है।";
+}
+
+function downloadPhoto(){
+ if(!photoData){
+  statusText.textContent = "पहले फोटो लें।";
+  return;
+ }
+ const link = document.createElement("a");
+ link.href = photoData;
+ link.download = "XNETLINE-photo.png";
+ link.click();
+}
+
+function startRecording(){
+ if(!stream){
+  statusText.textContent = "पहले कैमरा चालू करें।";
+  return;
+ }
+ if(!window.MediaRecorder){
+  statusText.textContent = "इस ब्राउज़र में रिकॉर्डिंग उपलब्ध नहीं है।";
+  return;
+ }
+ recordedChunks = [];
+ try{
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e=>{
+   if(e.data.size > 0) recordedChunks.push(e.data);
+  };
+  recorder.onstop = ()=>{
+   const blob = new Blob(recordedChunks,{type:recorder.mimeType});
+   const url = URL.createObjectURL(blob);
+   const link = document.createElement("a");
+   link.href = url;
+   link.download = "XNETLINE-video.webm";
+   link.click();
+   statusText.textContent = "वीडियो डाउनलोड हो गया।";
+  };
+  recorder.start();
+  statusText.textContent = "वीडियो रिकॉर्ड हो रहा है।";
+ }catch(error){
+  statusText.textContent = "रिकॉर्डिंग शुरू नहीं हो सकी।";
+ }
+}
+
+function stopRecording(){
+ if(recorder && recorder.state === "recording"){
+  recorder.stop();
+ }else{
+  statusText.textContent = "अभी कोई रिकॉर्डिंग चालू नहीं है।";
+ }
+}
+
+document.getElementById("gallery").addEventListener("change",function(e){
+ const file = e.target.files[0];
+ if(!file) return;
+ const url = URL.createObjectURL(file);
+ if(file.type.startsWith("image/")){
+  photoPreview.src = url;
+  photoPreview.style.display = "block";
+  camera.style.display = "none";
+  photoData = null;
+  statusText.textContent = "गैलरी की फोटो चुनी गई।";
+ }else if(file.type.startsWith("video/")){
+  stopCamera();
+  camera.srcObject = null;
+  camera.src = url;
+  camera.controls = true;
+  camera.style.display = "block";
+  photoPreview.style.display = "none";
+  statusText.textContent = "गैलरी का वीडियो चुना गया।";
+ }
+});
+
+window.addEventListener("beforeunload",stopCamera);
+</script>
+</body>
+    </html>
+   
