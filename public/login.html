@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XNETLINE Login</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.card{width:100%;max-width:380px;background:#111c30;padding:28px;border-radius:20px;text-align:center;box-shadow:0 0 25px #1260b955}
+h1{color:#2695ff;font-size:32px}
+p{color:#aabbd0}
+input{width:100%;padding:14px;margin:9px 0;background:#081323;border:1px solid #294566;border-radius:10px;color:white}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:10px;background:#1677ee;color:white;font-size:16px;font-weight:bold}
+.alt{background:#263b58}
+a{color:#42a5ff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>XNETLINE</h1>
+<p>Connect Beyond Limits</p>
+<h2 id="heading">Login</h2>
+<form onsubmit="event.preventDefault();alert('अभी Firebase Login जोड़ना बाकी है।')">
+<input id="name" placeholder="आपका नाम" hidden>
+<input type="email" placeholder="ईमेल एड्रेस" required>
+<input type="password" placeholder="पासवर्ड" required>
+<button type="submit" id="submit">Login करें</button>
+</form>
+<button class="alt" onclick="alert('Google Login अभी जोड़ना बाकी है।')">Google से Login</button>
+<p id="switch">नया अकाउंट है? <a onclick="toggle()">Sign Up करें</a></p>
+</div>
+<script>
+let signup=false;
+function toggle(){
+signup=!signup;
+document.getElementById('name').hidden=!signup;
+document.getElementById('heading').innerText=signup?'Sign Up':'Login';
+document.getElementById('submit').innerText=signup?'अकाउंट बनाएँ':'Login करें';
+document.getElementById('switch').innerHTML=signup?'पहले से अकाउंट है? <a onclick="toggle()">Login करें</a>':'नया अकाउंट है? <a onclick="toggle()">Sign Up करें</a>';
+}
+</script>
+</body>
+  </html>
+  
