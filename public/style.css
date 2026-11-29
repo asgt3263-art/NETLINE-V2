@@ -1,0 +1,189 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding-bottom: 75px;
+}
+
+.topbar {
+  height: 60px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #101827;
+  border-bottom: 1px solid #26334a;
+}
+
+.topbar h2 span {
+  color: #2685ff;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 15px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.stories {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 18px 0;
+}
+
+.stories div {
+  min-width: 65px;
+  height: 65px;
+  border: 3px solid #2685ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.stories small {
+  display: block;
+  font-size: 10px;
+  margin-top: 75px;
+  position: absolute;
+}
+
+.post {
+  background: #111b2b;
+  padding: 12px;
+  border-radius: 14px;
+  margin-top: 15px;
+}
+
+.post h3 {
+  margin-bottom: 12px;
+}
+
+.carousel {
+  position: relative;
+}
+
+.carousel img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.carousel button {
+  position: absolute;
+  top: 45%;
+  padding: 10px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffffcc;
+  font-size: 20px;
+}
+
+#prevPhoto {
+  left: 8px;
+}
+
+#nextPhoto {
+  right: 8px;
+}
+
+#photoCount {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #0009;
+  padding: 5px 9px;
+  border-radius: 15px;
+}
+
+.post p {
+  margin-top: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid #33445f;
+  border-radius: 10px;
+  background: #111b2b;
+  color: white;
+}
+
+.reel {
+  min-height: 65vh;
+  background: linear-gradient(145deg, #123c78, #080d18);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+button {
+  cursor: pointer;
+}
+
+.reel button,
+#boostBtn {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 25px;
+  background: #2685ff;
+  color: white;
+}
+
+#profile {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+#profile h2,
+#profile h3,
+#profile p {
+  margin: 18px 0;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  background: #101827;
+  border-top: 1px solid #26334a;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 23px;
+}
+
+.bottom-nav small {
+  display: block;
+  font-size: 10px;
+  }
