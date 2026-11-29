@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XNETLINE - Settings</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:white;font-family:Arial,sans-serif;transition:.2s}
+header{padding:18px;background:#191f2d;border-bottom:1px solid #30394b}
+h2{margin:0;color:#48a4ff}
+.container{max-width:650px;margin:auto;padding:16px}
+.section{margin:18px 0 8px;color:#48a4ff;font-size:14px}
+.item{background:#1b2332;padding:16px;margin-bottom:9px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.info{flex:1}
+.info strong{display:block;margin-bottom:5px}
+.info small{color:#9ba9bd}
+select,button{background:#1685ed;color:white;border:0;padding:9px 12px;border-radius:8px}
+button{cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:#1685ed}
+body.light{background:#f2f5fa;color:#172033}
+body.light header{background:white;border-color:#ddd}
+body.light .item{background:white;border:1px solid #ddd}
+body.light .info small{color:#667085}
+</style>
+</head>
+<body>
+<header><h2>⚙️ XNETLINE Settings</h2></header>
+<main class="container">
+
+<div class="section">🎨 Appearance</div>
+<div class="item">
+ <div class="info"><strong>Dark / Light Theme</strong><small>ऐप की थीम बदलें</small></div>
+ <button onclick="toggleTheme()">बदलें</button>
+</div>
+
+<div class="section">🌐 Language</div>
+<div class="item">
+ <div class="info"><strong>भाषा / Language</strong><small>अपनी पसंद की भाषा चुनें</small></div>
+ <select id="language" onchange="changeLanguage()">
+  <option value="hi">हिंदी</option>
+  <option value="en">English</option>
+ </select>
+</div>
+
+<div class="section">🔔 Notifications</div>
+<div class="item">
+ <div class="info"><strong>Push Notifications</strong><small>नोटिफिकेशन की अनुमति</small></div>
+ <input type="checkbox" checked>
+</div>
+<div class="item">
+ <div class="info"><strong>Message Notifications</strong><small>नए मैसेज की सूचना</small></div>
+ <input type="checkbox" checked>
+</div>
+
+<div class="section">🔒 Privacy & Security</div>
+<div class="item">
+ <div class="info"><strong>Private Account</strong><small>अपना अकाउंट निजी रखें</small></div>
+ <input type="checkbox">
+</div>
+<div class="item">
+ <div class="info"><strong>Activity Status</strong><small>ऑनलाइन स्थिति दिखाएँ</small></div>
+ <input type="checkbox" checked>
+</div>
+<div class="item">
+ <div class="info"><strong>Two-Step Verification</strong><small>अतिरिक्त अकाउंट सुरक्षा</small></div>
+ <button onclick="alert('यह सुविधा Firebase से जोड़ना बाकी है।')">सेट करें</button>
+</div>
+
+<div class="section">🚫 Account & Support</div>
+<div class="item">
+ <div class="info"><strong>Blocked Accounts</strong><small>ब्लॉक किए गए अकाउंट</small></div>
+ <button onclick="alert('Blocked Accounts की सूची बाद में जोड़ी जाएगी।')">खोलें</button>
+</div>
+<div class="item">
+ <div class="info"><strong>Help & Feedback</strong><small>मदद और सुझाव भेजें</small></div>
+ <button onclick="alert('Help Center जल्द आएगा।')">मदद</button>
+</div>
+<div class="item">
+ <div class="info"><strong>About XNETLINE</strong><small>Connect Beyond Limits</small></div>
+ <span>V1</span>
+</div>
+
+</main>
+<script>
+function toggleTheme(){
+ document.body.classList.toggle('light');
+}
+function changeLanguage(){
+ const lang=document.getElementById('language').value;
+ alert(lang==='hi'?'भाषा हिंदी चुनी गई।':'English selected.');
+}
+</script>
+</body>
+  </html>
+                                      
